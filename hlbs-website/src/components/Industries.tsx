@@ -7,6 +7,8 @@ import {
     HeartPulse,
     Landmark,
     Shield,
+    ArrowRight,
+    Check,
 } from "lucide-react";
 
 const industries = [
@@ -24,6 +26,9 @@ const industries = [
             "Digital Libraries",
         ],
         product: "Desktop CM44 & AIO N24",
+        gradient: "from-blue-500/10 to-cyan/10",
+        iconColor: "text-blue-500",
+        iconBg: "bg-blue-500/10",
     },
     {
         id: "government",
@@ -39,6 +44,9 @@ const industries = [
             "Citizen Service Points",
         ],
         product: "KIOSK INFOK & Workstations",
+        gradient: "from-saffron/10 to-amber-500/10",
+        iconColor: "text-saffron",
+        iconBg: "bg-saffron/10",
     },
     {
         id: "healthcare",
@@ -54,6 +62,9 @@ const industries = [
             "Medical Data Processing",
         ],
         product: "AIO N24 & KIOSK INFOK",
+        gradient: "from-red-500/10 to-pink-500/10",
+        iconColor: "text-red-500",
+        iconBg: "bg-red-500/10",
     },
     {
         id: "banking",
@@ -69,6 +80,9 @@ const industries = [
             "Back-office Computing",
         ],
         product: "Desktop CM44 & KIOSK",
+        gradient: "from-emerald-500/10 to-green-500/10",
+        iconColor: "text-emerald-500",
+        iconBg: "bg-emerald-500/10",
     },
     {
         id: "defense",
@@ -84,6 +98,9 @@ const industries = [
             "Mission-Critical Computing",
         ],
         product: "Workstation CMW-1000T",
+        gradient: "from-slate/10 to-gray-500/10",
+        iconColor: "text-slate",
+        iconBg: "bg-slate/10",
     },
 ];
 
@@ -92,7 +109,7 @@ export default function Industries() {
     const activeIndustry = industries.find((i) => i.id === active)!;
 
     return (
-        <section className="section-padding bg-offwhite">
+        <section className="section-padding bg-offwhite relative overflow-hidden">
             <div className="container-max">
                 {/* Header */}
                 <motion.div
@@ -102,7 +119,7 @@ export default function Industries() {
                     transition={{ duration: 0.5 }}
                     className="text-center mb-16"
                 >
-                    <p className="section-label">Solutions</p>
+                    <p className="section-label justify-center">Solutions</p>
                     <h2 className="heading-lg text-navy mb-4">
                         Industries We{" "}
                         <span className="gradient-text">Serve</span>
@@ -114,14 +131,14 @@ export default function Industries() {
                 </motion.div>
 
                 {/* Tab Navigation */}
-                <div className="flex flex-wrap justify-center gap-2 mb-12">
+                <div className="flex flex-wrap justify-center gap-2 mb-14">
                     {industries.map((ind) => (
                         <button
                             key={ind.id}
                             onClick={() => setActive(ind.id)}
                             className={`flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-heading font-medium transition-all duration-300 ${active === ind.id
-                                ? "bg-navy text-cyan shadow-lg shadow-navy/20"
-                                : "bg-white text-slate hover:bg-gray-50 hover:text-navy"
+                                ? "bg-navy text-cyan shadow-xl shadow-navy/25 scale-105 border border-cyan/20"
+                                : "bg-white text-slate hover:bg-gray-50 hover:text-navy border border-gray-100/80 hover:border-gray-200"
                                 }`}
                         >
                             <ind.icon size={18} />
@@ -137,61 +154,75 @@ export default function Industries() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                        className="grid lg:grid-cols-2 gap-8 items-center"
+                        transition={{ duration: 0.35 }}
+                        className="grid lg:grid-cols-2 gap-8 items-stretch"
                     >
                         {/* Left - Info */}
-                        <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm">
-                            <div className="flex items-center gap-3 mb-6">
-                                <div className="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center">
-                                    <activeIndustry.icon className="text-navy" size={24} />
+                        <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm border border-gray-100/50 hover:shadow-lg transition-shadow duration-300">
+                            <div className="flex items-center gap-4 mb-6">
+                                <div className={`w-14 h-14 rounded-2xl ${activeIndustry.iconBg} flex items-center justify-center`}>
+                                    <activeIndustry.icon className={activeIndustry.iconColor} size={28} />
                                 </div>
-                                <h3 className="heading-md text-navy">{activeIndustry.headline}</h3>
+                                <div>
+                                    <h3 className="heading-md text-navy">{activeIndustry.headline}</h3>
+                                    <p className="text-xs text-saffron font-heading font-medium mt-1">{activeIndustry.name}</p>
+                                </div>
                             </div>
-                            <p className="text-body mb-6">{activeIndustry.description}</p>
+                            <p className="text-body mb-8">{activeIndustry.description}</p>
 
-                            <div className="space-y-3 mb-6">
+                            <div className="space-y-3 mb-8">
                                 {activeIndustry.solutions.map((sol) => (
                                     <div
                                         key={sol}
-                                        className="flex items-center gap-3 text-sm text-navy"
+                                        className="flex items-center gap-3 text-sm text-navy group"
                                     >
-                                        <div className="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0" />
-                                        {sol}
+                                        <div className="w-7 h-7 rounded-lg bg-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan/20 transition-colors">
+                                            <Check size={14} className="text-cyan" />
+                                        </div>
+                                        <span className="font-medium">{sol}</span>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="flex items-center gap-3 p-4 bg-cyan/5 rounded-xl border border-cyan/10">
-                                <span className="text-xs text-slate uppercase tracking-wider">Recommended:</span>
-                                <span className="text-sm font-heading font-semibold text-navy">
+                            <div className="flex items-center gap-3 p-4 bg-gradient-to-r from-cyan/5 to-transparent rounded-xl border border-cyan/10">
+                                <span className="text-xs text-slate uppercase tracking-wider font-semibold">Recommended:</span>
+                                <span className="text-sm font-heading font-bold text-navy">
                                     {activeIndustry.product}
                                 </span>
                             </div>
                         </div>
 
-                        {/* Right - Visual */}
-                        <div className="relative hidden lg:flex items-center justify-center">
-                            <div className="w-full aspect-square max-w-sm mx-auto bg-gradient-to-br from-navy/5 to-navy/10 rounded-3xl flex items-center justify-center">
-                                <activeIndustry.icon className="text-navy/10" size={160} />
+                        {/* Right - Visual + Stats */}
+                        <div className="space-y-6">
+                            <div className={`relative rounded-2xl bg-gradient-to-br ${activeIndustry.gradient} p-12 flex items-center justify-center min-h-[250px] border border-gray-100/50`}>
+                                <activeIndustry.icon className="text-navy/[0.06]" size={180} />
+                                {/* Floating cards */}
+                                <motion.div
+                                    animate={{ y: [-5, 5, -5] }}
+                                    transition={{ duration: 3, repeat: Infinity }}
+                                    className="absolute top-6 right-6 bg-white shadow-xl rounded-xl px-5 py-3 border border-gray-100/50"
+                                >
+                                    <p className="text-xs text-slate">Trusted by</p>
+                                    <p className="text-lg font-heading font-bold text-navy">5000+ Clients</p>
+                                </motion.div>
+                                <motion.div
+                                    animate={{ y: [5, -5, 5] }}
+                                    transition={{ duration: 4, repeat: Infinity }}
+                                    className="absolute bottom-6 left-6 bg-navy text-white shadow-xl rounded-xl px-5 py-3"
+                                >
+                                    <p className="text-xs text-slate-light">Quality Standard</p>
+                                    <p className="text-sm font-heading font-bold text-cyan">ISO 9001 Certified</p>
+                                </motion.div>
                             </div>
-                            {/* Floating cards */}
-                            <motion.div
-                                animate={{ y: [-5, 5, -5] }}
-                                transition={{ duration: 3, repeat: Infinity }}
-                                className="absolute top-8 right-8 bg-white shadow-lg rounded-xl px-4 py-3"
+
+                            {/* Action */}
+                            <a
+                                href="/solutions"
+                                className="btn-primary w-full justify-center text-base group"
                             >
-                                <p className="text-xs text-slate">Trusted by</p>
-                                <p className="text-lg font-heading font-bold text-navy">5000+ Clients</p>
-                            </motion.div>
-                            <motion.div
-                                animate={{ y: [5, -5, 5] }}
-                                transition={{ duration: 4, repeat: Infinity }}
-                                className="absolute bottom-8 left-8 bg-navy text-white shadow-lg rounded-xl px-4 py-3"
-                            >
-                                <p className="text-xs text-slate-light">Quality Standard</p>
-                                <p className="text-sm font-heading font-bold text-cyan">ISO 9001 Certified</p>
-                            </motion.div>
+                                View All Solutions
+                                <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                            </a>
                         </div>
                     </motion.div>
                 </AnimatePresence>

@@ -9,7 +9,6 @@ import {
     Shield,
     HeartPulse,
     ArrowRight,
-    ExternalLink,
 } from "lucide-react";
 
 const projects = [
@@ -21,6 +20,8 @@ const projects = [
         category: "Education",
         description: "Deployment of 500+ All-in-One PCs and Interactive Lecterns across primary schools.",
         icon: GraduationCap,
+        color: "text-blue-500",
+        bg: "bg-blue-500/10",
     },
     {
         title: "E-Governance Infrastructure",
@@ -30,6 +31,8 @@ const projects = [
         category: "Government",
         description: "Installation of high-performance servers and workstations for database management.",
         icon: Building2,
+        color: "text-saffron",
+        bg: "bg-saffron/10",
     },
     {
         title: "Branch Automation Systems",
@@ -39,6 +42,8 @@ const projects = [
         category: "Banking",
         description: "Customized self-service KIOSKs and thin clients for 100+ branches.",
         icon: Landmark,
+        color: "text-emerald-500",
+        bg: "bg-emerald-500/10",
     },
     {
         title: "Secure Defense Computing",
@@ -48,6 +53,8 @@ const projects = [
         category: "Defense",
         description: "Providing ruggedized workstations with enhanced security features.",
         icon: Shield,
+        color: "text-slate",
+        bg: "bg-slate/10",
     },
     {
         title: "Hospital Management Terminals",
@@ -57,6 +64,8 @@ const projects = [
         category: "Healthcare",
         description: "AIO PC deployment for patient records and diagnostic laboratory terminals.",
         icon: HeartPulse,
+        color: "text-red-500",
+        bg: "bg-red-500/10",
     },
     {
         title: "Public Information KIOSK Network",
@@ -66,6 +75,8 @@ const projects = [
         category: "Government",
         description: "Outdoor KIOSKs for public information and bill payments.",
         icon: Building2,
+        color: "text-saffron",
+        bg: "bg-saffron/10",
     },
 ];
 
@@ -76,8 +87,14 @@ export default function ProjectsPage() {
 
             {/* Hero */}
             <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
+                <div className="absolute inset-0 mesh-bg" />
+                <div className="absolute inset-0 particles-bg" />
                 <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute -top-40 -right-40 w-96 h-96 bg-cyan/5 rounded-full blur-3xl" />
+                    <motion.div
+                        animate={{ scale: [1, 1.1, 1] }}
+                        transition={{ duration: 10, repeat: Infinity }}
+                        className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-cyan/[0.04] rounded-full blur-3xl"
+                    />
                 </div>
                 <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
                     <motion.div
@@ -85,8 +102,8 @@ export default function ProjectsPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-center"
                     >
-                        <p className="section-label">Our Impact</p>
-                        <h1 className="heading-xl text-white mb-4">
+                        <p className="section-label justify-center">Our Impact</p>
+                        <h1 className="heading-xl text-white mb-5 text-shadow">
                             Featured <span className="gradient-text">Projects</span>
                         </h1>
                         <p className="text-lg text-slate-light max-w-2xl mx-auto">
@@ -94,6 +111,11 @@ export default function ProjectsPage() {
                             across various sectors with reliable hardware solutions.
                         </p>
                     </motion.div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0">
+                    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+                        <path d="M0 60L48 55C96 50 192 40 288 35C384 30 480 30 576 33.3C672 36.7 768 43.3 864 45C960 46.7 1056 43.3 1152 40C1248 36.7 1344 33.3 1392 31.7L1440 30V60H1392C1344 60 1248 60 1152 60C1056 60 960 60 864 60C768 60 672 60 576 60C480 60 384 60 288 60C192 60 96 60 48 60H0Z" fill="#F8F9FA" />
+                    </svg>
                 </div>
             </section>
 
@@ -108,23 +130,23 @@ export default function ProjectsPage() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1 }}
-                                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group"
+                                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group border border-gray-100/50 relative"
                             >
                                 <div className="p-8">
                                     <div className="flex items-center justify-between mb-6">
-                                        <div className="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center group-hover:bg-cyan/10 transition-colors">
-                                            <project.icon size={24} className="text-navy group-hover:text-cyan transition-colors" />
+                                        <div className={`w-14 h-14 rounded-2xl ${project.bg} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                                            <project.icon size={26} className={project.color} />
                                         </div>
-                                        <span className="text-xs font-mono font-bold text-saffron uppercase bg-saffron/5 px-3 py-1 rounded-full">
+                                        <span className="text-[10px] font-heading font-bold text-saffron uppercase bg-saffron/[0.06] px-3 py-1.5 rounded-lg border border-saffron/10">
                                             {project.category}
                                         </span>
                                     </div>
 
-                                    <h3 className="heading-sm text-navy mb-2 group-hover:text-cyan transition-colors">
+                                    <h3 className="text-lg font-heading font-bold text-navy mb-2 group-hover:text-cyan transition-colors">
                                         {project.title}
                                     </h3>
                                     <div className="space-y-1 mb-4">
-                                        <p className="text-xs text-slate font-medium">Client: {project.client}</p>
+                                        <p className="text-xs text-slate font-heading font-medium">Client: {project.client}</p>
                                         <p className="text-xs text-slate/60">{project.location} • {project.year}</p>
                                     </div>
 
@@ -132,7 +154,7 @@ export default function ProjectsPage() {
                                         {project.description}
                                     </p>
 
-                                    <div className="pt-6 border-t border-gray-100 flex items-center justify-between">
+                                    <div className="pt-5 border-t border-gray-100/80 flex items-center justify-between">
                                         <span className="text-xs text-slate/40 italic">Case Study Available</span>
                                         <button className="text-cyan group/btn flex items-center gap-1.5 text-sm font-heading font-semibold">
                                             Read More
@@ -140,6 +162,9 @@ export default function ProjectsPage() {
                                         </button>
                                     </div>
                                 </div>
+
+                                {/* Bottom accent */}
+                                <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-gradient scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
                             </motion.div>
                         ))}
                     </div>
@@ -150,18 +175,21 @@ export default function ProjectsPage() {
                         viewport={{ once: true }}
                         className="mt-20 bg-hero-gradient rounded-3xl p-10 lg:p-16 text-center text-white relative overflow-hidden"
                     >
+                        <div className="absolute inset-0 mesh-bg opacity-50" />
                         <div className="absolute top-0 right-0 p-8 opacity-10">
                             <Building2 size={120} />
                         </div>
-                        <h2 className="heading-lg text-white mb-6">Building the Infrastructure for Digital India</h2>
-                        <p className="text-lg text-slate-light max-w-2xl mx-auto mb-10">
-                            With 20+ years of experience and a strong manufacturing base,
-                            HLBS Tech is the preferred partner for large-scale IT hardware projects.
-                        </p>
-                        <a href="/contact" className="btn-primary">
-                            Partner With Us
-                            <ArrowRight size={18} className="ml-2" />
-                        </a>
+                        <div className="relative z-10">
+                            <h2 className="heading-lg text-white mb-6 text-shadow">Building the Infrastructure for Digital India</h2>
+                            <p className="text-lg text-slate-light max-w-2xl mx-auto mb-10">
+                                With 20+ years of experience and a strong manufacturing base,
+                                HLBS Tech is the preferred partner for large-scale IT hardware projects.
+                            </p>
+                            <a href="/contact" className="btn-primary group">
+                                Partner With Us
+                                <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                            </a>
+                        </div>
                     </motion.div>
                 </div>
             </section>

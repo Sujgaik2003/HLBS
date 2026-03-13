@@ -30,6 +30,7 @@ export interface Product {
     features: string[];
     variants: ProductVariant[];
     badge?: string;
+    image?: string;
 }
 
 export const products: Product[] = [
@@ -48,6 +49,7 @@ export const products: Product[] = [
             "World class care: Widespread support across India",
         ],
         badge: "Best Seller",
+        image: "/images/products/workstation.jpg",
         variants: [
             {
                 id: "ultra9-285k",
@@ -177,6 +179,7 @@ export const products: Product[] = [
         categorySlug: "desktops",
         name: "HLBS CM44",
         tagline: "Business-Class Desktop",
+        image: "/images/products/desktop.jpg",
         description:
             "The CM44 series delivers reliable, efficient, and affordable desktop computing for businesses, educational institutions, and government offices across India.",
         features: [
@@ -211,6 +214,7 @@ export const products: Product[] = [
         description:
             "The N24 series combines elegant design with powerful performance in a space-saving 23.8-inch all-in-one form factor. Perfect for modern offices, reception areas, and creative workstations.",
         badge: "New",
+        image: "/images/products/aio.jpg",
         features: [
             "23.8\" Non-Touch IPS Full HD Display",
             "Built-in FHD Webcam and Stereo Speakers",
@@ -259,6 +263,7 @@ export const products: Product[] = [
         category: "Mini PCs",
         categorySlug: "minipc",
         name: "Daksh Mini-PC",
+        image: "/images/products/minipc.jpg",
         tagline: "Compact Yet Powerful",
         description:
             "The Daksh Mini-PC combines modern, sleek design with full desktop power in an ultra-compact form factor. Available in a range of colors to match any workspace aesthetic.",
@@ -289,6 +294,7 @@ export const products: Product[] = [
         categorySlug: "kiosk",
         name: "INFOK Information Kiosk",
         tagline: "Touch Screen Self-Service",
+        image: "/images/products/kiosk.jpg",
         description:
             "The INFOK Information Kiosk provides touch screen self-service solutions for banks, hospitals, government offices, and retail spaces. Built for 24/7 operation with industrial-grade reliability.",
         features: [
@@ -321,6 +327,7 @@ export const products: Product[] = [
         description:
             "The CMX2000T is an enterprise-grade tower server powered by Intel Xeon Gold processors, designed for small-to-medium businesses, data centers, and departmental computing needs.",
         badge: "Enterprise",
+        image: "/images/products/server.jpg",
         features: [
             "Intel Xeon Gold Processor",
             "Hyper-V Certified",
@@ -352,26 +359,26 @@ export const products: Product[] = [
 // ─── CERTIFICATIONS ─────────────────────────────────────────────────────────
 export const certifications = {
     quality: [
-        { name: "ISO 9001:2015", desc: "Quality Management Systems" },
-        { name: "ISO 14001:2015", desc: "Environmental Management Systems" },
-        { name: "ISO 27001:2013", desc: "Information Security Management" },
-        { name: "ISO 50001:2011", desc: "Energy Management Systems" },
-        { name: "ISO 45001:2018", desc: "Occupational Health & Safety" },
-        { name: "ISO 20000:1", desc: "IT Service Management" },
-        { name: "SA 8000", desc: "Social Accountability" },
+        { name: "ISO 9001:2015", desc: "Quality Management Systems", image: "/images/certifications/iso-9001.jpg", pdf: "/pdfs/certifications/ISO-9001.pdf" },
+        { name: "ISO 14001:2015", desc: "Environmental Management Systems", image: "/images/certifications/iso-14001.jpg", pdf: "/pdfs/certifications/ISO-14001.pdf" },
+        { name: "ISO 27001:2013", desc: "Information Security Management", image: "/images/certifications/iso-27001.png", pdf: "/pdfs/certifications/ISO-27001.pdf" },
+        { name: "ISO 20000:1", desc: "IT Service Management", image: "/images/certifications/iso-20000.jpg", pdf: "/pdfs/certifications/ISO-20000.pdf" },
+        { name: "ISO 50001:2011", desc: "Energy Management Systems", image: null, pdf: null },
+        { name: "ISO 45001:2018", desc: "Occupational Health & Safety", image: null, pdf: null },
+        { name: "SA 8000", desc: "Social Accountability", image: null, pdf: null },
     ],
     product: [
-        { name: "CE", desc: "European Conformity" },
-        { name: "FCC", desc: "Federal Communications Commission" },
-        { name: "RoHS", desc: "Restriction of Hazardous Substances" },
-        { name: "BIS", desc: "Bureau of Indian Standards" },
-        { name: "EPR", desc: "Extended Producer Responsibility" },
-        { name: "ZED", desc: "Zero Defect Zero Effect" },
+        { name: "CE", desc: "European Conformity", image: "/images/certifications/ce.png", pdf: "/pdfs/certifications/CE.pdf" },
+        { name: "FCC", desc: "Federal Communications Commission", image: "/images/certifications/fcc.gif", pdf: "/pdfs/certifications/FCC.pdf" },
+        { name: "RoHS", desc: "Restriction of Hazardous Substances", image: "/images/certifications/rohs.png", pdf: "/pdfs/certifications/RoHS.pdf" },
+        { name: "BIS", desc: "Bureau of Indian Standards", image: "/images/certifications/bis.jpg", pdf: "/pdfs/certifications/BIS.pdf" },
+        { name: "EPR", desc: "Extended Producer Responsibility", image: "/images/certifications/epr.jpg", pdf: "/pdfs/certifications/EPR.pdf" },
+        { name: "BEE Energy Star", desc: "Bureau of Energy Efficiency", image: "/images/certifications/energy-star.png", pdf: "/pdfs/certifications/BEE-Energy-Star.pdf" },
     ],
     registrations: [
-        { name: "Make in India", desc: "Registered Manufacturer" },
-        { name: "MSME", desc: "Registered Enterprise" },
-        { name: "GST", desc: "23AABCH5020R1ZL" },
+        { name: "Make in India", desc: "Registered Manufacturer", image: null, pdf: null },
+        { name: "MSME", desc: "Registered Enterprise", image: null, pdf: null },
+        { name: "GST", desc: "23AABCH5020R1ZL", image: null, pdf: null },
     ],
 };
 
@@ -434,6 +441,29 @@ export const downloads = [
 ];
 
 // ─── TEAM ───────────────────────────────────────────────────────────────────
+export const boardOfDirectors = [
+    {
+        name: "Mr. Mitesh Kumar Lokwani",
+        role: "Managing Director",
+        bio: "Mr. Mitesh K. Lokwani, Managing Director of HLBS TECH (P) LTD, incorporated the company in 2004, December with the aim of developing a manufacturing unit of IT Products in INDIA. He has visited CHINA in 2004 and done a deep study of the working of factories there. He found that CHINA manufactures a wide range of IT products & supply them in different parts of the world and makes huge profits. He got inspired by watching the way by which CHINA is making economic development at a rapid pace by developing and supplying the IT Products at the best possible prices. Then, he decided to develop various kind of IT Products in INDIA itself, in order to contribute in the economic development of INDIA and to provide employment-opportunity to the highly skilled INDIAN citizens in INDIA itself with a view to avoid their migration from our country to any other country in the search of employment. He has decided to utilize the resources of INDIA for the development of INDIA only and thus established HLBS TECH (P) LTD. as a small scale company with over 50 employees comprising of marketing personnel, sales personnel, service personnel, HR personnel, operations personnel & Admin personnel. HLBS TECH (P) LTD. has made growth at a very rapid pace. It took only four years to get a place in DGS&D, MPLUN, MPCCF, NCCF, MAIT etc. whereas other leading companies takes years to get registered with the same. HLBS Brand has its Computers & KIOSK registered on DGS&D. HLBS is performing well and it will have a bright future as well. He has received Indian Achiever's award in IT.",
+    },
+    {
+        name: "Mr. Narendra Lokwani",
+        role: "Director",
+        bio: "Ex-President (BITOAA). With over 11 years of experience in IT, Mr. Narendra Lokwani is playing a leading role in HLBS TECH (P) LTD. His areas of responsibilities comprise management of design, development, implementation and support of IT products for clients in INDIA.",
+    },
+    {
+        name: "Mr. Bihari Lal Lokwani",
+        role: "Co-Founder",
+        bio: "Mr. Bihari Lal is the Co-founder of HLBS TECH (P) LTD. As the co-founder of the company, he was instrumental in the development of the company. He plays a very essential role in strategic decisions of the company. Mr. Bihari Lal holds the Diploma in CIVIL.",
+    },
+    {
+        name: "Mrs. Meeta Talreja",
+        role: "Director",
+        bio: "Mrs. Meeta Talreja is the Co-Founder of HLBS TECH (P) LTD. She holds the key responsibility of providing regular consultation and supervision in the business activities of the company. She holds a prominent position in the Board Members of HLBS. Mrs. Meeta Talreja holds the Master's Degree in Arts & Post graduate Degree in Computer Applications.",
+    },
+];
+
 export const team = [
     { name: "Nitin Sahu", role: "Sales Manager", phone: "+91-8889933112", email: "sales5@hlbstech.com" },
     { name: "Rashmi Dhote", role: "General Manager", phone: "+91-9826527444", email: "rashmi@hlbstech.com" },
