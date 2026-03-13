@@ -6,16 +6,22 @@ export default function TermsPage() {
         <main>
             <Navbar />
 
-            <section className="bg-hero-gradient py-20 relative">
-                <div className="container-max px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="heading-xl text-white mb-4">Terms & Conditions</h1>
+            <section className="bg-hero-gradient py-20 relative overflow-hidden">
+                <div className="absolute inset-0 mesh-bg" />
+                <div className="container-max px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                    <h1 className="heading-xl text-white mb-4 text-shadow">Terms & Conditions</h1>
                     <p className="text-slate-light">Effective Date: February 2025</p>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0">
+                    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+                        <path d="M0 60L48 55C96 50 192 40 288 35C384 30 480 30 576 33.3C672 36.7 768 43.3 864 45C960 46.7 1056 43.3 1152 40C1248 36.7 1344 33.3 1392 31.7L1440 30V60H1392C1344 60 1248 60 1152 60C1056 60 960 60 864 60C768 60 672 60 576 60C480 60 384 60 288 60C192 60 96 60 48 60H0Z" fill="#F8F9FA" />
+                    </svg>
                 </div>
             </section>
 
             <section className="section-padding bg-offwhite">
                 <div className="container-max max-w-3xl">
-                    <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm prose prose-sm prose-navy max-w-none">
+                    <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm border border-gray-100/50 prose prose-sm prose-navy max-w-none">
                         <h2 className="heading-md text-navy mb-4">1. Acceptance of Terms</h2>
                         <p className="text-body mb-6">
                             By accessing and using this website, you agree to comply with and be bound
@@ -71,7 +77,7 @@ export default function TermsPage() {
                         <p className="text-body mb-2">
                             If you have any questions about these Terms, please contact us at:
                         </p>
-                        <div className="bg-gray-50 rounded-xl p-4 text-sm text-slate">
+                        <div className="bg-gray-50/80 rounded-xl p-5 text-sm text-slate border border-gray-100/50">
                             <p><strong className="text-navy">HLBS Tech (P) Ltd.</strong></p>
                             <p>243-B, Zone I, MP Nagar, Bhopal (M.P.) - 462011</p>
                             <p>Email: sales@hlbstech.com</p>

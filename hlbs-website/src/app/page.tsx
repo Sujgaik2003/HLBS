@@ -4,6 +4,7 @@ import TrustBar from "@/components/TrustBar";
 import StatsCounter from "@/components/StatsCounter";
 import ProductCategories from "@/components/ProductCategories";
 import WhyHLBS from "@/components/WhyHLBS";
+import Awards from "@/components/Awards";
 import Industries from "@/components/Industries";
 import Testimonials from "@/components/Testimonials";
 import CTASection from "@/components/CTASection";
@@ -18,6 +19,7 @@ export default function Home() {
       <StatsCounter />
       <ProductCategories />
       <WhyHLBS />
+      <Awards />
       <Industries />
       <Testimonials />
       <CTASection />

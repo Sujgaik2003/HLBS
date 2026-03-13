@@ -38,8 +38,14 @@ export default function ContactPage() {
 
             {/* Hero */}
             <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
+                <div className="absolute inset-0 mesh-bg" />
+                <div className="absolute inset-0 particles-bg" />
                 <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute -top-40 -right-40 w-96 h-96 bg-cyan/5 rounded-full blur-3xl" />
+                    <motion.div
+                        animate={{ scale: [1, 1.1, 1] }}
+                        transition={{ duration: 10, repeat: Infinity }}
+                        className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-cyan/[0.04] rounded-full blur-3xl"
+                    />
                 </div>
                 <div className="container-max px-4 sm:px-6 lg:px-8 relative z-10">
                     <motion.div
@@ -47,8 +53,8 @@ export default function ContactPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-center"
                     >
-                        <p className="section-label">Contact Us</p>
-                        <h1 className="heading-xl text-white mb-4">
+                        <p className="section-label justify-center">Contact Us</p>
+                        <h1 className="heading-xl text-white mb-5 text-shadow">
                             Let&#39;s Build{" "}
                             <span className="gradient-text">Together</span>
                         </h1>
@@ -60,33 +66,33 @@ export default function ContactPage() {
                 </div>
             </section>
 
-            {/* Contact Info Cards */}
+            {/* Contact Info Cards - overlapping hero */}
             <section className="relative -mt-12 z-10 px-4 sm:px-6 lg:px-8">
                 <div className="container-max">
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
-                            { icon: Phone, label: "Toll Free", value: "1800 270 1244", href: "tel:18002701244" },
-                            { icon: Phone, label: "Office", value: "0755-4082900", href: "tel:07554082900" },
-                            { icon: Mail, label: "Email", value: "sales@hlbstech.com", href: "mailto:sales@hlbstech.com" },
-                            { icon: Clock, label: "Business Hours", value: "Mon-Sat: 9AM-6PM", href: null },
+                            { icon: Phone, label: "Toll Free", value: "1800 270 1244", href: "tel:18002701244", color: "text-cyan", bg: "bg-cyan/10" },
+                            { icon: Phone, label: "Office", value: "0755-4082900", href: "tel:07554082900", color: "text-saffron", bg: "bg-saffron/10" },
+                            { icon: Mail, label: "Email", value: "sales@hlbstech.com", href: "mailto:sales@hlbstech.com", color: "text-cyan", bg: "bg-cyan/10" },
+                            { icon: Clock, label: "Business Hours", value: "Mon-Sat: 9AM-6PM", href: null, color: "text-saffron", bg: "bg-saffron/10" },
                         ].map((item, i) => (
                             <motion.div
                                 key={item.label}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="bg-white rounded-2xl p-6 shadow-lg text-center hover:shadow-xl transition-all"
+                                className="bg-white rounded-2xl p-6 shadow-lg text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100/50 group"
                             >
-                                <div className="w-12 h-12 rounded-xl bg-cyan/10 flex items-center justify-center mx-auto mb-3">
-                                    <item.icon size={22} className="text-cyan" />
+                                <div className={`w-14 h-14 rounded-2xl ${item.bg} flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform`}>
+                                    <item.icon size={24} className={item.color} />
                                 </div>
-                                <p className="text-xs text-slate uppercase tracking-wider mb-1">{item.label}</p>
+                                <p className="text-xs text-slate uppercase tracking-wider mb-1 font-semibold">{item.label}</p>
                                 {item.href ? (
-                                    <a href={item.href} className="text-sm font-heading font-semibold text-navy hover:text-cyan transition-colors">
+                                    <a href={item.href} className="text-sm font-heading font-bold text-navy hover:text-cyan transition-colors">
                                         {item.value}
                                     </a>
                                 ) : (
-                                    <p className="text-sm font-heading font-semibold text-navy">{item.value}</p>
+                                    <p className="text-sm font-heading font-bold text-navy">{item.value}</p>
                                 )}
                             </motion.div>
                         ))}
@@ -105,7 +111,7 @@ export default function ContactPage() {
                             viewport={{ once: true }}
                             className="lg:col-span-3"
                         >
-                            <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm">
+                            <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm border border-gray-100/50">
                                 <h2 className="heading-md text-navy mb-2">Send Us a Message</h2>
                                 <p className="text-body mb-8">
                                     Fill out the form below and our team will get back to you within 24 hours.
@@ -117,7 +123,9 @@ export default function ContactPage() {
                                         animate={{ opacity: 1, scale: 1 }}
                                         className="text-center py-16"
                                     >
-                                        <CheckCircle size={48} className="text-cyan mx-auto mb-4" />
+                                        <div className="w-20 h-20 rounded-2xl bg-cyan/10 flex items-center justify-center mx-auto mb-5">
+                                            <CheckCircle size={40} className="text-cyan" />
+                                        </div>
                                         <h3 className="heading-sm text-navy mb-2">Message Sent!</h3>
                                         <p className="text-slate">Thank you! Our team will contact you shortly.</p>
                                     </motion.div>
@@ -125,7 +133,7 @@ export default function ContactPage() {
                                     <form onSubmit={handleSubmit} className="space-y-5">
                                         <div className="grid sm:grid-cols-2 gap-5">
                                             <div>
-                                                <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                                <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                     Full Name *
                                                 </label>
                                                 <input
@@ -133,12 +141,12 @@ export default function ContactPage() {
                                                     required
                                                     value={formState.name}
                                                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all"
+                                                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all text-sm"
                                                     placeholder="John Doe"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                                <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                     Email Address *
                                                 </label>
                                                 <input
@@ -146,7 +154,7 @@ export default function ContactPage() {
                                                     required
                                                     value={formState.email}
                                                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all"
+                                                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all text-sm"
                                                     placeholder="john@company.com"
                                                 />
                                             </div>
@@ -154,39 +162,39 @@ export default function ContactPage() {
 
                                         <div className="grid sm:grid-cols-2 gap-5">
                                             <div>
-                                                <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                                <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                     Phone Number
                                                 </label>
                                                 <input
                                                     type="tel"
                                                     value={formState.phone}
                                                     onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all"
+                                                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all text-sm"
                                                     placeholder="+91 98265 27444"
                                                 />
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                                <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                     Company / Organization
                                                 </label>
                                                 <input
                                                     type="text"
                                                     value={formState.company}
                                                     onChange={(e) => setFormState({ ...formState, company: e.target.value })}
-                                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all"
+                                                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all text-sm"
                                                     placeholder="Your Company"
                                                 />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                            <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                 Product Interest
                                             </label>
                                             <select
                                                 value={formState.product}
                                                 onChange={(e) => setFormState({ ...formState, product: e.target.value })}
-                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all"
+                                                className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all text-sm"
                                             >
                                                 <option value="">Select a product...</option>
                                                 <option value="workstation">Workstations (CMW-1000T)</option>
@@ -200,7 +208,7 @@ export default function ContactPage() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-heading font-medium text-navy mb-2">
+                                            <label className="block text-sm font-heading font-semibold text-navy mb-2">
                                                 Message *
                                             </label>
                                             <textarea
@@ -208,12 +216,12 @@ export default function ContactPage() {
                                                 rows={5}
                                                 value={formState.message}
                                                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                                                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-navy placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan focus:bg-white transition-all resize-none"
+                                                className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 text-navy placeholder:text-slate/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/30 focus:bg-white transition-all resize-none text-sm"
                                                 placeholder="Tell us about your requirements..."
                                             />
                                         </div>
 
-                                        <button type="submit" className="btn-primary w-full sm:w-auto">
+                                        <button type="submit" className="btn-primary w-full sm:w-auto group">
                                             <Send size={16} className="mr-2" />
                                             Send Message
                                         </button>
@@ -230,27 +238,27 @@ export default function ContactPage() {
                             className="lg:col-span-2 space-y-6"
                         >
                             {/* Head Office */}
-                            <div className="bg-white rounded-2xl p-6 shadow-sm">
+                            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100/50 hover:shadow-lg transition-shadow duration-300">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 rounded-lg bg-navy/5 flex items-center justify-center">
-                                        <Building2 size={20} className="text-navy" />
+                                    <div className="w-11 h-11 rounded-xl bg-cyan/10 flex items-center justify-center">
+                                        <Building2 size={22} className="text-cyan" />
                                     </div>
-                                    <h3 className="font-heading font-semibold text-navy">Head Office</h3>
+                                    <h3 className="font-heading font-bold text-navy">Head Office</h3>
                                 </div>
                                 <div className="space-y-3 text-sm text-slate">
-                                    <div className="flex items-start gap-2">
+                                    <div className="flex items-start gap-2.5">
                                         <MapPin size={14} className="text-cyan mt-1 flex-shrink-0" />
                                         <span>243-B, Zone I, MP Nagar, Bhopal (M.P.) - 462011, India</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2.5">
                                         <Phone size={14} className="text-cyan flex-shrink-0" />
                                         <span>0755-4082900, 0755-4074072</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2.5">
                                         <Phone size={14} className="text-cyan flex-shrink-0" />
                                         <span>+91 98265 27444, +91 8889955229</span>
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-2.5">
                                         <Mail size={14} className="text-cyan flex-shrink-0" />
                                         <span>sales@hlbstech.com, hlbs@hlbstech.com</span>
                                     </div>
@@ -258,15 +266,15 @@ export default function ContactPage() {
                             </div>
 
                             {/* Factory */}
-                            <div className="bg-white rounded-2xl p-6 shadow-sm">
+                            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100/50 hover:shadow-lg transition-shadow duration-300">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 rounded-lg bg-saffron/5 flex items-center justify-center">
-                                        <Factory size={20} className="text-saffron" />
+                                    <div className="w-11 h-11 rounded-xl bg-saffron/10 flex items-center justify-center">
+                                        <Factory size={22} className="text-saffron" />
                                     </div>
-                                    <h3 className="font-heading font-semibold text-navy">Manufacturing Unit</h3>
+                                    <h3 className="font-heading font-bold text-navy">Manufacturing Unit</h3>
                                 </div>
                                 <div className="space-y-3 text-sm text-slate">
-                                    <div className="flex items-start gap-2">
+                                    <div className="flex items-start gap-2.5">
                                         <MapPin size={14} className="text-saffron mt-1 flex-shrink-0" />
                                         <span>24/2D, Sector J.K. Road, Industrial Area, Govindpura, Bhopal</span>
                                     </div>
@@ -274,7 +282,7 @@ export default function ContactPage() {
                             </div>
 
                             {/* Map */}
-                            <div className="bg-white rounded-2xl p-3 shadow-sm overflow-hidden">
+                            <div className="bg-white rounded-2xl p-3 shadow-sm overflow-hidden border border-gray-100/50">
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.2744686839397!2d77.42442!3d23.233249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDEzJzU5LjciTiA3N8KwMjUnMjguMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
                                     width="100%"
@@ -292,11 +300,13 @@ export default function ContactPage() {
                                 href="https://wa.me/919826527444?text=Hi%20HLBS%20Tech%2C%20I%20am%20interested%20in%20your%20products"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 bg-green-500 text-white rounded-2xl p-5 hover:bg-green-600 transition-colors"
+                                className="flex items-center gap-4 bg-green-500 text-white rounded-2xl p-5 hover:bg-green-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 group"
                             >
-                                <MessageCircle size={24} />
+                                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <MessageCircle size={24} />
+                                </div>
                                 <div>
-                                    <p className="font-heading font-semibold">Chat on WhatsApp</p>
+                                    <p className="font-heading font-bold text-lg">Chat on WhatsApp</p>
                                     <p className="text-sm text-white/80">Quick response guaranteed</p>
                                 </div>
                             </a>
